@@ -126,9 +126,13 @@ func Provider() tfbridge.ProviderInfo {
 			// Map each resource in the Terraform provider to a Pulumi function. An example
 			// is below.
 			// "aws_ami": {Tok: tfbridge.MakeDataSource(mainPkg, mainMod, "getAmi")},
-			"statuscake_contact_group":                  {Tok: tfbridge.MakeDataSource(mainPkg, mainMod, "getContactGroup")},
-			"statuscake_pagespeed_monitoring_locations": {Tok: tfbridge.MakeDataSource(mainPkg, mainMod, "getPagespeedMonitoringLocations")},
-			"statuscake_uptime_monitoring_locations":    {Tok: tfbridge.MakeDataSource(mainPkg, mainMod, "getUptimeMonitoringLocations")},
+			"statuscake_contact_group": {Tok: tfbridge.MakeDataSource(mainPkg, mainMod, "getContactGroup")},
+			"statuscake_pagespeed_monitoring_locations": {
+				Tok: tfbridge.MakeDataSource(mainPkg, mainMod, "getPagespeedMonitoringLocations"),
+			},
+			"statuscake_uptime_monitoring_locations": {
+				Tok: tfbridge.MakeDataSource(mainPkg, mainMod, "getUptimeMonitoringLocations"),
+			},
 		},
 		JavaScript: &tfbridge.JavaScriptInfo{
 			PackageName: "@pulumiverse/statuscake",
