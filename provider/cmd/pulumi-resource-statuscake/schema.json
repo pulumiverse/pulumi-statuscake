@@ -19,20 +19,21 @@
     },
     "language": {
         "csharp": {
-            "compatibility": "tfbridge20",
-            "namespaces": null,
             "packageReferences": {
                 "Pulumi": "3.*"
             },
+            "compatibility": "tfbridge20",
             "rootNamespace": "Pulumiverse"
         },
         "go": {
-            "generateExtraInputTypes": true,
+            "importBasePath": "github.com/pulumiverse/pulumi-statuscake/sdk/go/statuscake",
             "generateResourceContainerTypes": true,
-            "importBasePath": "github.com/pulumiverse/pulumi-statuscake/sdk/go/statuscake"
+            "generateExtraInputTypes": true
         },
         "nodejs": {
-            "compatibility": "tfbridge20",
+            "packageName": "@pulumiverse/statuscake",
+            "packageDescription": "A Pulumi package for creating and managing Statuscake resources.",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/pulumiverse/terraform-provider-statuscake)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-statuscake` repo](https://github.com/pulumiverse/pulumi-statuscake/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-statuscake` repo](https://github.com/pulumiverse/terraform-provider-statuscake/issues).",
             "dependencies": {
                 "@pulumi/pulumi": "^3.0.0"
             },
@@ -40,26 +41,24 @@
                 "@types/mime": "^2.0.0",
                 "@types/node": "^10.0.0"
             },
-            "disableUnionOutputTypes": true,
-            "packageDescription": "A Pulumi package for creating and managing Statuscake resources.",
-            "packageName": "@pulumiverse/statuscake",
-            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/pulumiverse/terraform-provider-statuscake)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi/pulumi-statuscake` repo](https://github.com/pulumi/pulumi-statuscake/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`pulumiverse/terraform-provider-statuscake` repo](https://github.com/pulumiverse/terraform-provider-statuscake/issues).",
-            "typescriptVersion": ""
+            "compatibility": "tfbridge20",
+            "disableUnionOutputTypes": true
         },
         "python": {
-            "compatibility": "tfbridge20",
             "packageName": "pulumiverse_statuscake",
-            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/pulumiverse/terraform-provider-statuscake)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi/pulumi-statuscake` repo](https://github.com/pulumi/pulumi-statuscake/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`pulumiverse/terraform-provider-statuscake` repo](https://github.com/pulumiverse/terraform-provider-statuscake/issues).",
             "requires": {
                 "pulumi": "\u003e=3.0.0,\u003c4.0.0"
-            }
+            },
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/pulumiverse/terraform-provider-statuscake)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-statuscake` repo](https://github.com/pulumiverse/pulumi-statuscake/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-statuscake` repo](https://github.com/pulumiverse/terraform-provider-statuscake/issues).",
+            "compatibility": "tfbridge20",
+            "pyproject": {}
         }
     },
     "config": {
         "variables": {
             "apiToken": {
                 "type": "string",
-                "description": "The API token for operations. This can also be provided as an environment variable `STATUSCAKE_API_TOKEN`\n",
+                "description": "The API token for operations. This can also be provided as an environment variable `STATUSCAKE_API_TOKEN`",
                 "defaultInfo": {
                     "environment": [
                         "STATUSCAKE_API_TOKEN"
@@ -69,23 +68,23 @@
             },
             "maxBackoff": {
                 "type": "integer",
-                "description": "Maximum backoff period in seconds after failed API calls. This can also be provided as an environment variable\n`STATUSCAKE_MAX_BACKOFF`\n"
+                "description": "Maximum backoff period in seconds after failed API calls. This can also be provided as an environment variable `STATUSCAKE_MAX_BACKOFF`"
             },
             "minBackoff": {
                 "type": "integer",
-                "description": "Minimum backoff period in seconds after failed API calls. This can also be provided as an environment variable\n`STATUSCAKE_MIN_BACKOFF`\n"
+                "description": "Minimum backoff period in seconds after failed API calls. This can also be provided as an environment variable `STATUSCAKE_MIN_BACKOFF`"
             },
             "retries": {
                 "type": "integer",
-                "description": "Maximum number of retries to perform when an API request fails. This can also be provided as an environment variable\n`STATUSCAKE_RETRIES`\n"
+                "description": "Maximum number of retries to perform when an API request fails. This can also be provided as an environment variable `STATUSCAKE_RETRIES`"
             },
             "rps": {
                 "type": "integer",
-                "description": "RPS limit to apply when making calls to the API. This can also be provided as an environment variable `STATUSCAKE_RPS`\n"
+                "description": "RPS limit to apply when making calls to the API. This can also be provided as an environment variable `STATUSCAKE_RPS`"
             },
             "statuscakeCustomEndpoint": {
                 "type": "string",
-                "description": "Custom endpoint to which request will be made. This can also be provided as an environment variable\n`STATUCAKE_CUSTOM_ENDPOINT`\n"
+                "description": "Custom endpoint to which request will be made. This can also be provided as an environment variable `STATUCAKE_CUSTOM_ENDPOINT`"
             }
         },
         "defaults": [
@@ -93,31 +92,28 @@
         ]
     },
     "types": {
+        "statuscake:index/HeartbeatCheckMonitoredResource:HeartbeatCheckMonitoredResource": {
+            "properties": {
+                "host": {
+                    "type": "string",
+                    "description": "Name of the hosting provider\n"
+                }
+            },
+            "type": "object"
+        },
         "statuscake:index/PagespeedCheckAlertConfig:PagespeedCheckAlertConfig": {
             "properties": {
                 "alertBigger": {
                     "type": "integer",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "An alert will be sent if the size of the page is larger than this value (kb).\n"
                 },
                 "alertSlower": {
                     "type": "integer",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "An alert will be sent if the load time of the page exceeds this value (ms).\n"
                 },
                 "alertSmaller": {
                     "type": "integer",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "An alert will be sent if the size of the page is smaller than this value (kb).\n"
                 }
             },
             "type": "object"
@@ -126,12 +122,7 @@
             "properties": {
                 "address": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    },
-                    "willReplaceOnChanges": true
+                    "description": "URL or IP address of the website under test\n"
                 }
             },
             "type": "object",
@@ -146,43 +137,23 @@
                     "items": {
                         "type": "integer"
                     },
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "List representing when alerts should be sent (days). Must be exactly 3 numerical values\n"
                 },
                 "onBroken": {
                     "type": "boolean",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Whether to enable alerts when SSL certificate issues are found\n"
                 },
                 "onExpiry": {
                     "type": "boolean",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Whether to enable alerts when the SSL certificate is to expire\n"
                 },
                 "onMixed": {
                     "type": "boolean",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Whether to enable alerts when mixed content is found\n"
                 },
                 "onReminder": {
                     "type": "boolean",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Whether to enable alert reminders\n"
                 }
             },
             "type": "object",
@@ -194,20 +165,11 @@
             "properties": {
                 "address": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    },
-                    "willReplaceOnChanges": true
+                    "description": "URL of the server under test\n"
                 },
                 "hostname": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Hostname of the server under test\n"
                 }
             },
             "type": "object",
@@ -222,19 +184,11 @@
                     "items": {
                         "type": "string"
                     },
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "List of IP addresses to compare against returned DNS records\n"
                 },
                 "dnsServer": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "FQDN or IP address of the nameserver to query\n"
                 }
             },
             "type": "object",
@@ -246,62 +200,34 @@
             "properties": {
                 "basicAuthentication": {
                     "$ref": "#/types/statuscake:index/UptimeCheckHttpCheckBasicAuthentication:UptimeCheckHttpCheckBasicAuthentication",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Basic Authentication (RFC7235) configuration block\n"
                 },
                 "contentMatchers": {
                     "$ref": "#/types/statuscake:index/UptimeCheckHttpCheckContentMatchers:UptimeCheckHttpCheckContentMatchers",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Content matcher configuration block. This is used to assert values within the response of the request\n"
                 },
                 "enableCookies": {
                     "type": "boolean",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Whether to enable cookie storage\n"
                 },
                 "finalEndpoint": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Specify where the redirect chain should end\n"
                 },
                 "followRedirects": {
                     "type": "boolean",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Whether to follow redirects when testing. Disabled by default\n"
                 },
                 "requestHeaders": {
                     "type": "object",
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Represents headers to be sent when making requests\n"
                 },
                 "requestMethod": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    },
+                    "description": "Type of HTTP check. Either HTTP, or HEAD\n",
                     "willReplaceOnChanges": true
                 },
                 "requestPayload": {
@@ -309,78 +235,49 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Payload submitted with the request. Setting this updates the check to use the HTTP POST verb. Only one of \u003cspan pulumi-lang-nodejs=\"`requestPayload`\" pulumi-lang-dotnet=\"`RequestPayload`\" pulumi-lang-go=\"`requestPayload`\" pulumi-lang-python=\"`request_payload`\" pulumi-lang-yaml=\"`requestPayload`\" pulumi-lang-java=\"`requestPayload`\" pulumi-lang-hcl=\"`request_payload`\"\u003e`requestPayload`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`requestPayloadRaw`\" pulumi-lang-dotnet=\"`RequestPayloadRaw`\" pulumi-lang-go=\"`requestPayloadRaw`\" pulumi-lang-python=\"`request_payload_raw`\" pulumi-lang-yaml=\"`requestPayloadRaw`\" pulumi-lang-java=\"`requestPayloadRaw`\" pulumi-lang-hcl=\"`request_payload_raw`\"\u003e`requestPayloadRaw`\u003c/span\u003e may be specified\n"
                 },
                 "requestPayloadRaw": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Raw payload submitted with the request. Setting this updates the check to use the HTTP POST verb. Only one of \u003cspan pulumi-lang-nodejs=\"`requestPayload`\" pulumi-lang-dotnet=\"`RequestPayload`\" pulumi-lang-go=\"`requestPayload`\" pulumi-lang-python=\"`request_payload`\" pulumi-lang-yaml=\"`requestPayload`\" pulumi-lang-java=\"`requestPayload`\" pulumi-lang-hcl=\"`request_payload`\"\u003e`requestPayload`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`requestPayloadRaw`\" pulumi-lang-dotnet=\"`RequestPayloadRaw`\" pulumi-lang-go=\"`requestPayloadRaw`\" pulumi-lang-python=\"`request_payload_raw`\" pulumi-lang-yaml=\"`requestPayloadRaw`\" pulumi-lang-java=\"`requestPayloadRaw`\" pulumi-lang-hcl=\"`request_payload_raw`\"\u003e`requestPayloadRaw`\u003c/span\u003e may be specified\n"
                 },
                 "statusCodes": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "List of status codes that trigger an alert. If not specified then the default status codes are used. Once set, the default status codes cannot be restored and ommitting this field does not clear the attribute\n"
                 },
                 "timeout": {
                     "type": "integer",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "The number of seconds to wait to receive the first byte\n"
                 },
                 "userAgent": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Custom user agent string set when testing\n"
                 },
                 "validateSsl": {
                     "type": "boolean",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Whether to send an alert if the SSL certificate is soon to expire\n"
                 }
             },
             "type": "object",
-            "required": [
-                "statusCodes"
-            ]
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "statusCodes"
+                    ]
+                }
+            }
         },
         "statuscake:index/UptimeCheckHttpCheckBasicAuthentication:UptimeCheckHttpCheckBasicAuthentication": {
             "properties": {
                 "password": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "secret": true
                 },
                 "username": {
-                    "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "type": "string"
                 }
             },
             "type": "object",
@@ -393,27 +290,15 @@
             "properties": {
                 "content": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "String to look for within the response. Considered down if not found\n"
                 },
                 "includeHeaders": {
                     "type": "boolean",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Include header content in string match search\n"
                 },
                 "matcher": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Whether to consider the check as down if the content is present within the response\n"
                 }
             },
             "type": "object",
@@ -425,11 +310,7 @@
             "properties": {
                 "enabled": {
                     "type": "boolean",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Dummy attribute to allow for a nested block. This field should not be changed\n"
                 }
             },
             "type": "object"
@@ -438,51 +319,27 @@
             "properties": {
                 "description": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location description\n"
                 },
                 "ipv4": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location IPv4 address\n"
                 },
                 "ipv6": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location IPv6 address\n"
                 },
                 "region": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location region\n"
                 },
                 "regionCode": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location region code\n"
                 },
                 "status": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location status\n"
                 }
             },
             "type": "object",
@@ -503,20 +360,11 @@
             "properties": {
                 "address": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    },
-                    "willReplaceOnChanges": true
+                    "description": "URL, FQDN, or IP address of the server under test\n"
                 },
                 "host": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Name of the hosting provider\n"
                 }
             },
             "type": "object",
@@ -528,36 +376,20 @@
             "properties": {
                 "authentication": {
                     "$ref": "#/types/statuscake:index/UptimeCheckTcpCheckAuthentication:UptimeCheckTcpCheckAuthentication",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Authentication configuration block\n"
                 },
                 "port": {
                     "type": "integer",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Destination port for TCP checks\n"
                 },
                 "protocol": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    },
+                    "description": "Type of TCP check. Either SMTP, SSH or TCP\n",
                     "willReplaceOnChanges": true
                 },
                 "timeout": {
                     "type": "integer",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "The number of seconds to wait to receive the first byte\n"
                 }
             },
             "type": "object",
@@ -569,19 +401,10 @@
             "properties": {
                 "password": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "secret": true
                 },
                 "username": {
-                    "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "type": "string"
                 }
             },
             "type": "object",
@@ -594,51 +417,27 @@
             "properties": {
                 "description": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location description\n"
                 },
                 "ipv4": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location IPv4 address\n"
                 },
                 "ipv6": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location IPv6 address\n"
                 },
                 "region": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location region\n"
                 },
                 "regionCode": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location region code\n"
                 },
                 "status": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location status\n"
                 }
             },
             "type": "object",
@@ -660,51 +459,27 @@
             "properties": {
                 "description": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location description\n"
                 },
                 "ipv4": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location IPv4 address\n"
                 },
                 "ipv6": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location IPv6 address\n"
                 },
                 "region": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location region\n"
                 },
                 "regionCode": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location region code\n"
                 },
                 "status": {
                     "type": "string",
-                    "language": {
-                        "python": {
-                            "mapCase": false
-                        }
-                    }
+                    "description": "Location status\n"
                 }
             },
             "type": "object",
@@ -728,34 +503,34 @@
         "properties": {
             "apiToken": {
                 "type": "string",
-                "description": "The API token for operations. This can also be provided as an environment variable `STATUSCAKE_API_TOKEN`\n",
+                "description": "The API token for operations. This can also be provided as an environment variable `STATUSCAKE_API_TOKEN`",
                 "secret": true
             },
             "maxBackoff": {
                 "type": "integer",
-                "description": "Maximum backoff period in seconds after failed API calls. This can also be provided as an environment variable\n`STATUSCAKE_MAX_BACKOFF`\n"
+                "description": "Maximum backoff period in seconds after failed API calls. This can also be provided as an environment variable `STATUSCAKE_MAX_BACKOFF`"
             },
             "minBackoff": {
                 "type": "integer",
-                "description": "Minimum backoff period in seconds after failed API calls. This can also be provided as an environment variable\n`STATUSCAKE_MIN_BACKOFF`\n"
+                "description": "Minimum backoff period in seconds after failed API calls. This can also be provided as an environment variable `STATUSCAKE_MIN_BACKOFF`"
             },
             "retries": {
                 "type": "integer",
-                "description": "Maximum number of retries to perform when an API request fails. This can also be provided as an environment variable\n`STATUSCAKE_RETRIES`\n"
+                "description": "Maximum number of retries to perform when an API request fails. This can also be provided as an environment variable `STATUSCAKE_RETRIES`"
             },
             "rps": {
                 "type": "integer",
-                "description": "RPS limit to apply when making calls to the API. This can also be provided as an environment variable `STATUSCAKE_RPS`\n"
+                "description": "RPS limit to apply when making calls to the API. This can also be provided as an environment variable `STATUSCAKE_RPS`"
             },
             "statuscakeCustomEndpoint": {
                 "type": "string",
-                "description": "Custom endpoint to which request will be made. This can also be provided as an environment variable\n`STATUCAKE_CUSTOM_ENDPOINT`\n"
+                "description": "Custom endpoint to which request will be made. This can also be provided as an environment variable `STATUCAKE_CUSTOM_ENDPOINT`"
             }
         },
         "inputProperties": {
             "apiToken": {
                 "type": "string",
-                "description": "The API token for operations. This can also be provided as an environment variable `STATUSCAKE_API_TOKEN`\n",
+                "description": "The API token for operations. This can also be provided as an environment variable `STATUSCAKE_API_TOKEN`",
                 "defaultInfo": {
                     "environment": [
                         "STATUSCAKE_API_TOKEN"
@@ -765,24 +540,27 @@
             },
             "maxBackoff": {
                 "type": "integer",
-                "description": "Maximum backoff period in seconds after failed API calls. This can also be provided as an environment variable\n`STATUSCAKE_MAX_BACKOFF`\n"
+                "description": "Maximum backoff period in seconds after failed API calls. This can also be provided as an environment variable `STATUSCAKE_MAX_BACKOFF`"
             },
             "minBackoff": {
                 "type": "integer",
-                "description": "Minimum backoff period in seconds after failed API calls. This can also be provided as an environment variable\n`STATUSCAKE_MIN_BACKOFF`\n"
+                "description": "Minimum backoff period in seconds after failed API calls. This can also be provided as an environment variable `STATUSCAKE_MIN_BACKOFF`"
             },
             "retries": {
                 "type": "integer",
-                "description": "Maximum number of retries to perform when an API request fails. This can also be provided as an environment variable\n`STATUSCAKE_RETRIES`\n"
+                "description": "Maximum number of retries to perform when an API request fails. This can also be provided as an environment variable `STATUSCAKE_RETRIES`"
             },
             "rps": {
                 "type": "integer",
-                "description": "RPS limit to apply when making calls to the API. This can also be provided as an environment variable `STATUSCAKE_RPS`\n"
+                "description": "RPS limit to apply when making calls to the API. This can also be provided as an environment variable `STATUSCAKE_RPS`"
             },
             "statuscakeCustomEndpoint": {
                 "type": "string",
-                "description": "Custom endpoint to which request will be made. This can also be provided as an environment variable\n`STATUCAKE_CUSTOM_ENDPOINT`\n"
+                "description": "Custom endpoint to which request will be made. This can also be provided as an environment variable `STATUCAKE_CUSTOM_ENDPOINT`"
             }
+        },
+        "methods": {
+            "terraformConfig": "pulumi:providers:statuscake/terraformConfig"
         }
     },
     "resources": {
@@ -793,29 +571,29 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of email addresses\n"
+                    "description": "List of email addresses"
                 },
                 "integrations": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of integration IDs\n"
+                    "description": "List of integration IDs"
                 },
                 "mobileNumbers": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of international format mobile phone numbers\n"
+                    "description": "List of international format mobile phone numbers"
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the contact group\n"
+                    "description": "Name of the contact group"
                 },
                 "pingUrl": {
                     "type": "string",
-                    "description": "URL or IP address of an endpoint to push uptime events. Currently this only supports HTTP GET endpoints\n"
+                    "description": "URL or IP address of an endpoint to push uptime events. Currently this only supports HTTP GET endpoints"
                 }
             },
             "required": [
@@ -827,29 +605,29 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of email addresses\n"
+                    "description": "List of email addresses"
                 },
                 "integrations": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of integration IDs\n"
+                    "description": "List of integration IDs"
                 },
                 "mobileNumbers": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of international format mobile phone numbers\n"
+                    "description": "List of international format mobile phone numbers"
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the contact group\n"
+                    "description": "Name of the contact group"
                 },
                 "pingUrl": {
                     "type": "string",
-                    "description": "URL or IP address of an endpoint to push uptime events. Currently this only supports HTTP GET endpoints\n"
+                    "description": "URL or IP address of an endpoint to push uptime events. Currently this only supports HTTP GET endpoints"
                 }
             },
             "stateInputs": {
@@ -860,29 +638,147 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of email addresses\n"
+                        "description": "List of email addresses"
                     },
                     "integrations": {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of integration IDs\n"
+                        "description": "List of integration IDs"
                     },
                     "mobileNumbers": {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of international format mobile phone numbers\n"
+                        "description": "List of international format mobile phone numbers"
                     },
                     "name": {
                         "type": "string",
-                        "description": "Name of the contact group\n"
+                        "description": "Name of the contact group"
                     },
                     "pingUrl": {
                         "type": "string",
-                        "description": "URL or IP address of an endpoint to push uptime events. Currently this only supports HTTP GET endpoints\n"
+                        "description": "URL or IP address of an endpoint to push uptime events. Currently this only supports HTTP GET endpoints"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "statuscake:index/heartbeatCheck:HeartbeatCheck": {
+            "properties": {
+                "checkUrl": {
+                    "type": "string",
+                    "description": "URL of the heartbeat check"
+                },
+                "contactGroups": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of contact group IDs"
+                },
+                "monitoredResource": {
+                    "$ref": "#/types/statuscake:index/HeartbeatCheckMonitoredResource:HeartbeatCheckMonitoredResource",
+                    "description": "Monitored resource configuration block. This describes the server under test"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the check"
+                },
+                "paused": {
+                    "type": "boolean",
+                    "description": "Whether the check should be run"
+                },
+                "period": {
+                    "type": "integer",
+                    "description": "Number of seconds since the last ping before the check is considered down."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of tags"
+                }
+            },
+            "required": [
+                "checkUrl",
+                "name",
+                "period"
+            ],
+            "inputProperties": {
+                "contactGroups": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of contact group IDs"
+                },
+                "monitoredResource": {
+                    "$ref": "#/types/statuscake:index/HeartbeatCheckMonitoredResource:HeartbeatCheckMonitoredResource",
+                    "description": "Monitored resource configuration block. This describes the server under test"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the check"
+                },
+                "paused": {
+                    "type": "boolean",
+                    "description": "Whether the check should be run"
+                },
+                "period": {
+                    "type": "integer",
+                    "description": "Number of seconds since the last ping before the check is considered down."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of tags"
+                }
+            },
+            "requiredInputs": [
+                "period"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering HeartbeatCheck resources.\n",
+                "properties": {
+                    "checkUrl": {
+                        "type": "string",
+                        "description": "URL of the heartbeat check"
+                    },
+                    "contactGroups": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "List of contact group IDs"
+                    },
+                    "monitoredResource": {
+                        "$ref": "#/types/statuscake:index/HeartbeatCheckMonitoredResource:HeartbeatCheckMonitoredResource",
+                        "description": "Monitored resource configuration block. This describes the server under test"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the check"
+                    },
+                    "paused": {
+                        "type": "boolean",
+                        "description": "Whether the check should be run"
+                    },
+                    "period": {
+                        "type": "integer",
+                        "description": "Number of seconds since the last ping before the check is considered down."
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "List of tags"
                     }
                 },
                 "type": "object"
@@ -892,37 +788,37 @@
             "properties": {
                 "end": {
                     "type": "string",
-                    "description": "End of the maintenance window (RFC3339 format)\n"
+                    "description": "End of the maintenance window (RFC3339 format)"
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the maintenance window\n"
+                    "description": "Name of the maintenance window"
                 },
                 "repeatInterval": {
                     "type": "string",
-                    "description": "How often the maintenance window should occur\n"
+                    "description": "How often the maintenance window should occur"
                 },
                 "start": {
                     "type": "string",
-                    "description": "Start of the maintenance window (RFC3339 format)\n"
+                    "description": "Start of the maintenance window (RFC3339 format)"
                 },
                 "tags": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of tags used to include matching uptime checks in this maintenance window\n"
+                    "description": "List of tags used to include matching uptime checks in this maintenance window"
                 },
                 "tests": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of uptime check IDs explicitly included in this maintenance window\n"
+                    "description": "List of uptime check IDs explicitly included in this maintenance window"
                 },
                 "timezone": {
                     "type": "string",
-                    "description": "Standard timezone associated with this maintenance window\n"
+                    "description": "Standard timezone associated with this maintenance window"
                 }
             },
             "required": [
@@ -934,37 +830,37 @@
             "inputProperties": {
                 "end": {
                     "type": "string",
-                    "description": "End of the maintenance window (RFC3339 format)\n"
+                    "description": "End of the maintenance window (RFC3339 format)"
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the maintenance window\n"
+                    "description": "Name of the maintenance window"
                 },
                 "repeatInterval": {
                     "type": "string",
-                    "description": "How often the maintenance window should occur\n"
+                    "description": "How often the maintenance window should occur"
                 },
                 "start": {
                     "type": "string",
-                    "description": "Start of the maintenance window (RFC3339 format)\n"
+                    "description": "Start of the maintenance window (RFC3339 format)"
                 },
                 "tags": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of tags used to include matching uptime checks in this maintenance window\n"
+                    "description": "List of tags used to include matching uptime checks in this maintenance window"
                 },
                 "tests": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of uptime check IDs explicitly included in this maintenance window\n"
+                    "description": "List of uptime check IDs explicitly included in this maintenance window"
                 },
                 "timezone": {
                     "type": "string",
-                    "description": "Standard timezone associated with this maintenance window\n"
+                    "description": "Standard timezone associated with this maintenance window"
                 }
             },
             "requiredInputs": [
@@ -977,37 +873,37 @@
                 "properties": {
                     "end": {
                         "type": "string",
-                        "description": "End of the maintenance window (RFC3339 format)\n"
+                        "description": "End of the maintenance window (RFC3339 format)"
                     },
                     "name": {
                         "type": "string",
-                        "description": "Name of the maintenance window\n"
+                        "description": "Name of the maintenance window"
                     },
                     "repeatInterval": {
                         "type": "string",
-                        "description": "How often the maintenance window should occur\n"
+                        "description": "How often the maintenance window should occur"
                     },
                     "start": {
                         "type": "string",
-                        "description": "Start of the maintenance window (RFC3339 format)\n"
+                        "description": "Start of the maintenance window (RFC3339 format)"
                     },
                     "tags": {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of tags used to include matching uptime checks in this maintenance window\n"
+                        "description": "List of tags used to include matching uptime checks in this maintenance window"
                     },
                     "tests": {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of uptime check IDs explicitly included in this maintenance window\n"
+                        "description": "List of uptime check IDs explicitly included in this maintenance window"
                     },
                     "timezone": {
                         "type": "string",
-                        "description": "Standard timezone associated with this maintenance window\n"
+                        "description": "Standard timezone associated with this maintenance window"
                     }
                 },
                 "type": "object"
@@ -1017,38 +913,38 @@
             "properties": {
                 "alertConfig": {
                     "$ref": "#/types/statuscake:index/PagespeedCheckAlertConfig:PagespeedCheckAlertConfig",
-                    "description": "Alert configuration block. Omitting this block disabled all alerts\n"
+                    "description": "Alert configuration block. An empty block disables all alerts"
                 },
                 "checkInterval": {
                     "type": "integer",
-                    "description": "Number of seconds between checks\n"
+                    "description": "Number of seconds between checks"
                 },
                 "contactGroups": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of contact group IDs\n"
+                    "description": "List of contact group IDs"
                 },
                 "location": {
                     "type": "string",
-                    "description": "Assigned monitoring location on which checks will be run\n"
+                    "description": "Assigned monitoring location on which checks will be run"
                 },
                 "monitoredResource": {
                     "$ref": "#/types/statuscake:index/PagespeedCheckMonitoredResource:PagespeedCheckMonitoredResource",
-                    "description": "Monitored resource configuration block. The describes server under test\n"
+                    "description": "Monitored resource configuration block. This describes the server under test"
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the check\n"
+                    "description": "Name of the check"
                 },
                 "paused": {
                     "type": "boolean",
-                    "description": "Whether the check should be run\n"
+                    "description": "Whether the check should be run"
                 },
                 "region": {
                     "type": "string",
-                    "description": "Region on which to run checks\n"
+                    "description": "Region on which to run checks"
                 }
             },
             "required": [
@@ -1062,34 +958,34 @@
             "inputProperties": {
                 "alertConfig": {
                     "$ref": "#/types/statuscake:index/PagespeedCheckAlertConfig:PagespeedCheckAlertConfig",
-                    "description": "Alert configuration block. Omitting this block disabled all alerts\n"
+                    "description": "Alert configuration block. An empty block disables all alerts"
                 },
                 "checkInterval": {
                     "type": "integer",
-                    "description": "Number of seconds between checks\n"
+                    "description": "Number of seconds between checks"
                 },
                 "contactGroups": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of contact group IDs\n"
+                    "description": "List of contact group IDs"
                 },
                 "monitoredResource": {
                     "$ref": "#/types/statuscake:index/PagespeedCheckMonitoredResource:PagespeedCheckMonitoredResource",
-                    "description": "Monitored resource configuration block. The describes server under test\n"
+                    "description": "Monitored resource configuration block. This describes the server under test"
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the check\n"
+                    "description": "Name of the check"
                 },
                 "paused": {
                     "type": "boolean",
-                    "description": "Whether the check should be run\n"
+                    "description": "Whether the check should be run"
                 },
                 "region": {
                     "type": "string",
-                    "description": "Region on which to run checks\n"
+                    "description": "Region on which to run checks"
                 }
             },
             "requiredInputs": [
@@ -1103,38 +999,38 @@
                 "properties": {
                     "alertConfig": {
                         "$ref": "#/types/statuscake:index/PagespeedCheckAlertConfig:PagespeedCheckAlertConfig",
-                        "description": "Alert configuration block. Omitting this block disabled all alerts\n"
+                        "description": "Alert configuration block. An empty block disables all alerts"
                     },
                     "checkInterval": {
                         "type": "integer",
-                        "description": "Number of seconds between checks\n"
+                        "description": "Number of seconds between checks"
                     },
                     "contactGroups": {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of contact group IDs\n"
+                        "description": "List of contact group IDs"
                     },
                     "location": {
                         "type": "string",
-                        "description": "Assigned monitoring location on which checks will be run\n"
+                        "description": "Assigned monitoring location on which checks will be run"
                     },
                     "monitoredResource": {
                         "$ref": "#/types/statuscake:index/PagespeedCheckMonitoredResource:PagespeedCheckMonitoredResource",
-                        "description": "Monitored resource configuration block. The describes server under test\n"
+                        "description": "Monitored resource configuration block. This describes the server under test"
                     },
                     "name": {
                         "type": "string",
-                        "description": "Name of the check\n"
+                        "description": "Name of the check"
                     },
                     "paused": {
                         "type": "boolean",
-                        "description": "Whether the check should be run\n"
+                        "description": "Whether the check should be run"
                     },
                     "region": {
                         "type": "string",
-                        "description": "Region on which to run checks\n"
+                        "description": "Region on which to run checks"
                     }
                 },
                 "type": "object"
@@ -1144,34 +1040,34 @@
             "properties": {
                 "alertConfig": {
                     "$ref": "#/types/statuscake:index/SslCheckAlertConfig:SslCheckAlertConfig",
-                    "description": "Alert configuration block\n"
+                    "description": "Alert configuration block"
                 },
                 "checkInterval": {
                     "type": "integer",
-                    "description": "Number of seconds between checks\n"
+                    "description": "Number of seconds between checks"
                 },
                 "contactGroups": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of contact group IDs\n"
+                    "description": "List of contact group IDs"
                 },
                 "followRedirects": {
                     "type": "boolean",
-                    "description": "Whether to follow redirects when testing. Disabled by default\n"
+                    "description": "Whether to follow redirects when testing. Disabled by default"
                 },
                 "monitoredResource": {
                     "$ref": "#/types/statuscake:index/SslCheckMonitoredResource:SslCheckMonitoredResource",
-                    "description": "Monitored resource configuration block. The describes server under test\n"
+                    "description": "Monitored resource configuration block. This describes the server under test"
                 },
                 "paused": {
                     "type": "boolean",
-                    "description": "Whether the check should be run\n"
+                    "description": "Whether the check should be run"
                 },
                 "userAgent": {
                     "type": "string",
-                    "description": "Custom user agent string set when testing\n"
+                    "description": "Custom user agent string set when testing"
                 }
             },
             "required": [
@@ -1182,34 +1078,34 @@
             "inputProperties": {
                 "alertConfig": {
                     "$ref": "#/types/statuscake:index/SslCheckAlertConfig:SslCheckAlertConfig",
-                    "description": "Alert configuration block\n"
+                    "description": "Alert configuration block"
                 },
                 "checkInterval": {
                     "type": "integer",
-                    "description": "Number of seconds between checks\n"
+                    "description": "Number of seconds between checks"
                 },
                 "contactGroups": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of contact group IDs\n"
+                    "description": "List of contact group IDs"
                 },
                 "followRedirects": {
                     "type": "boolean",
-                    "description": "Whether to follow redirects when testing. Disabled by default\n"
+                    "description": "Whether to follow redirects when testing. Disabled by default"
                 },
                 "monitoredResource": {
                     "$ref": "#/types/statuscake:index/SslCheckMonitoredResource:SslCheckMonitoredResource",
-                    "description": "Monitored resource configuration block. The describes server under test\n"
+                    "description": "Monitored resource configuration block. This describes the server under test"
                 },
                 "paused": {
                     "type": "boolean",
-                    "description": "Whether the check should be run\n"
+                    "description": "Whether the check should be run"
                 },
                 "userAgent": {
                     "type": "string",
-                    "description": "Custom user agent string set when testing\n"
+                    "description": "Custom user agent string set when testing"
                 }
             },
             "requiredInputs": [
@@ -1222,34 +1118,34 @@
                 "properties": {
                     "alertConfig": {
                         "$ref": "#/types/statuscake:index/SslCheckAlertConfig:SslCheckAlertConfig",
-                        "description": "Alert configuration block\n"
+                        "description": "Alert configuration block"
                     },
                     "checkInterval": {
                         "type": "integer",
-                        "description": "Number of seconds between checks\n"
+                        "description": "Number of seconds between checks"
                     },
                     "contactGroups": {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of contact group IDs\n"
+                        "description": "List of contact group IDs"
                     },
                     "followRedirects": {
                         "type": "boolean",
-                        "description": "Whether to follow redirects when testing. Disabled by default\n"
+                        "description": "Whether to follow redirects when testing. Disabled by default"
                     },
                     "monitoredResource": {
                         "$ref": "#/types/statuscake:index/SslCheckMonitoredResource:SslCheckMonitoredResource",
-                        "description": "Monitored resource configuration block. The describes server under test\n"
+                        "description": "Monitored resource configuration block. This describes the server under test"
                     },
                     "paused": {
                         "type": "boolean",
-                        "description": "Whether the check should be run\n"
+                        "description": "Whether the check should be run"
                     },
                     "userAgent": {
                         "type": "string",
-                        "description": "Custom user agent string set when testing\n"
+                        "description": "Custom user agent string set when testing"
                     }
                 },
                 "type": "object"
@@ -1259,71 +1155,71 @@
             "properties": {
                 "checkInterval": {
                     "type": "integer",
-                    "description": "Number of seconds between checks\n"
+                    "description": "Number of seconds between checks"
                 },
                 "confirmation": {
                     "type": "integer",
-                    "description": "Number of confirmation servers to confirm downtime before an alert is triggered\n"
+                    "description": "Number of confirmation servers to confirm downtime before an alert is triggered"
                 },
                 "contactGroups": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of contact group IDs\n"
+                    "description": "List of contact group IDs"
                 },
                 "dnsCheck": {
                     "$ref": "#/types/statuscake:index/UptimeCheckDnsCheck:UptimeCheckDnsCheck",
-                    "description": "DNS check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n"
+                    "description": "DNS check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified"
                 },
                 "httpCheck": {
                     "$ref": "#/types/statuscake:index/UptimeCheckHttpCheck:UptimeCheckHttpCheck",
-                    "description": "HTTP check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n"
+                    "description": "HTTP check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified"
                 },
                 "icmpCheck": {
                     "$ref": "#/types/statuscake:index/UptimeCheckIcmpCheck:UptimeCheckIcmpCheck",
-                    "description": "ICMP check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n"
+                    "description": "ICMP check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified"
                 },
                 "locations": {
                     "type": "array",
                     "items": {
                         "$ref": "#/types/statuscake:index/UptimeCheckLocation:UptimeCheckLocation"
                     },
-                    "description": "List of assigned monitoring locations on which to run checks\n"
+                    "description": "List of assigned monitoring locations on which to run checks"
                 },
                 "monitoredResource": {
                     "$ref": "#/types/statuscake:index/UptimeCheckMonitoredResource:UptimeCheckMonitoredResource",
-                    "description": "Monitored resource configuration block. The describes server under test\n"
+                    "description": "Monitored resource configuration block. This describes the server under test"
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the check\n"
+                    "description": "Name of the check"
                 },
                 "paused": {
                     "type": "boolean",
-                    "description": "Whether the check should be run\n"
+                    "description": "Whether the check should be run"
                 },
                 "regions": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of regions on which to run checks. The values required for this parameter can be retrieved from the `GET\n/v1/uptime-locations` endpoint\n"
+                    "description": "List of regions on which to run checks. The values required for this parameter can be retrieved from the `GET /v1/uptime-locations` endpoint"
                 },
                 "tags": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of tags\n"
+                    "description": "List of tags"
                 },
                 "tcpCheck": {
                     "$ref": "#/types/statuscake:index/UptimeCheckTcpCheck:UptimeCheckTcpCheck",
-                    "description": "TCP check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n"
+                    "description": "TCP check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified"
                 },
                 "triggerRate": {
                     "type": "integer",
-                    "description": "The number of minutes to wait before sending an alert\n"
+                    "description": "The number of minutes to wait before sending an alert"
                 }
             },
             "required": [
@@ -1335,68 +1231,68 @@
             "inputProperties": {
                 "checkInterval": {
                     "type": "integer",
-                    "description": "Number of seconds between checks\n"
+                    "description": "Number of seconds between checks"
                 },
                 "confirmation": {
                     "type": "integer",
-                    "description": "Number of confirmation servers to confirm downtime before an alert is triggered\n"
+                    "description": "Number of confirmation servers to confirm downtime before an alert is triggered"
                 },
                 "contactGroups": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of contact group IDs\n"
+                    "description": "List of contact group IDs"
                 },
                 "dnsCheck": {
                     "$ref": "#/types/statuscake:index/UptimeCheckDnsCheck:UptimeCheckDnsCheck",
-                    "description": "DNS check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n",
+                    "description": "DNS check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified",
                     "willReplaceOnChanges": true
                 },
                 "httpCheck": {
                     "$ref": "#/types/statuscake:index/UptimeCheckHttpCheck:UptimeCheckHttpCheck",
-                    "description": "HTTP check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n",
+                    "description": "HTTP check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified",
                     "willReplaceOnChanges": true
                 },
                 "icmpCheck": {
                     "$ref": "#/types/statuscake:index/UptimeCheckIcmpCheck:UptimeCheckIcmpCheck",
-                    "description": "ICMP check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n",
+                    "description": "ICMP check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified",
                     "willReplaceOnChanges": true
                 },
                 "monitoredResource": {
                     "$ref": "#/types/statuscake:index/UptimeCheckMonitoredResource:UptimeCheckMonitoredResource",
-                    "description": "Monitored resource configuration block. The describes server under test\n"
+                    "description": "Monitored resource configuration block. This describes the server under test"
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the check\n"
+                    "description": "Name of the check"
                 },
                 "paused": {
                     "type": "boolean",
-                    "description": "Whether the check should be run\n"
+                    "description": "Whether the check should be run"
                 },
                 "regions": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of regions on which to run checks. The values required for this parameter can be retrieved from the `GET\n/v1/uptime-locations` endpoint\n"
+                    "description": "List of regions on which to run checks. The values required for this parameter can be retrieved from the `GET /v1/uptime-locations` endpoint"
                 },
                 "tags": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of tags\n"
+                    "description": "List of tags"
                 },
                 "tcpCheck": {
                     "$ref": "#/types/statuscake:index/UptimeCheckTcpCheck:UptimeCheckTcpCheck",
-                    "description": "TCP check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n",
+                    "description": "TCP check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified",
                     "willReplaceOnChanges": true
                 },
                 "triggerRate": {
                     "type": "integer",
-                    "description": "The number of minutes to wait before sending an alert\n"
+                    "description": "The number of minutes to wait before sending an alert"
                 }
             },
             "requiredInputs": [
@@ -1408,32 +1304,32 @@
                 "properties": {
                     "checkInterval": {
                         "type": "integer",
-                        "description": "Number of seconds between checks\n"
+                        "description": "Number of seconds between checks"
                     },
                     "confirmation": {
                         "type": "integer",
-                        "description": "Number of confirmation servers to confirm downtime before an alert is triggered\n"
+                        "description": "Number of confirmation servers to confirm downtime before an alert is triggered"
                     },
                     "contactGroups": {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of contact group IDs\n"
+                        "description": "List of contact group IDs"
                     },
                     "dnsCheck": {
                         "$ref": "#/types/statuscake:index/UptimeCheckDnsCheck:UptimeCheckDnsCheck",
-                        "description": "DNS check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n",
+                        "description": "DNS check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified",
                         "willReplaceOnChanges": true
                     },
                     "httpCheck": {
                         "$ref": "#/types/statuscake:index/UptimeCheckHttpCheck:UptimeCheckHttpCheck",
-                        "description": "HTTP check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n",
+                        "description": "HTTP check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified",
                         "willReplaceOnChanges": true
                     },
                     "icmpCheck": {
                         "$ref": "#/types/statuscake:index/UptimeCheckIcmpCheck:UptimeCheckIcmpCheck",
-                        "description": "ICMP check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n",
+                        "description": "ICMP check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified",
                         "willReplaceOnChanges": true
                     },
                     "locations": {
@@ -1441,42 +1337,42 @@
                         "items": {
                             "$ref": "#/types/statuscake:index/UptimeCheckLocation:UptimeCheckLocation"
                         },
-                        "description": "List of assigned monitoring locations on which to run checks\n"
+                        "description": "List of assigned monitoring locations on which to run checks"
                     },
                     "monitoredResource": {
                         "$ref": "#/types/statuscake:index/UptimeCheckMonitoredResource:UptimeCheckMonitoredResource",
-                        "description": "Monitored resource configuration block. The describes server under test\n"
+                        "description": "Monitored resource configuration block. This describes the server under test"
                     },
                     "name": {
                         "type": "string",
-                        "description": "Name of the check\n"
+                        "description": "Name of the check"
                     },
                     "paused": {
                         "type": "boolean",
-                        "description": "Whether the check should be run\n"
+                        "description": "Whether the check should be run"
                     },
                     "regions": {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of regions on which to run checks. The values required for this parameter can be retrieved from the `GET\n/v1/uptime-locations` endpoint\n"
+                        "description": "List of regions on which to run checks. The values required for this parameter can be retrieved from the `GET /v1/uptime-locations` endpoint"
                     },
                     "tags": {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of tags\n"
+                        "description": "List of tags"
                     },
                     "tcpCheck": {
                         "$ref": "#/types/statuscake:index/UptimeCheckTcpCheck:UptimeCheckTcpCheck",
-                        "description": "TCP check configuration block. Only one of `dns_check`, `http_check`, `icmp_check`, and `tcp_check` may be specified\n",
+                        "description": "TCP check configuration block. Only one of \u003cspan pulumi-lang-nodejs=\"`dnsCheck`\" pulumi-lang-dotnet=\"`DnsCheck`\" pulumi-lang-go=\"`dnsCheck`\" pulumi-lang-python=\"`dns_check`\" pulumi-lang-yaml=\"`dnsCheck`\" pulumi-lang-java=\"`dnsCheck`\" pulumi-lang-hcl=\"`dns_check`\"\u003e`dnsCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`httpCheck`\" pulumi-lang-dotnet=\"`HttpCheck`\" pulumi-lang-go=\"`httpCheck`\" pulumi-lang-python=\"`http_check`\" pulumi-lang-yaml=\"`httpCheck`\" pulumi-lang-java=\"`httpCheck`\" pulumi-lang-hcl=\"`http_check`\"\u003e`httpCheck`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`icmpCheck`\" pulumi-lang-dotnet=\"`IcmpCheck`\" pulumi-lang-go=\"`icmpCheck`\" pulumi-lang-python=\"`icmp_check`\" pulumi-lang-yaml=\"`icmpCheck`\" pulumi-lang-java=\"`icmpCheck`\" pulumi-lang-hcl=\"`icmp_check`\"\u003e`icmpCheck`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`tcpCheck`\" pulumi-lang-dotnet=\"`TcpCheck`\" pulumi-lang-go=\"`tcpCheck`\" pulumi-lang-python=\"`tcp_check`\" pulumi-lang-yaml=\"`tcpCheck`\" pulumi-lang-java=\"`tcpCheck`\" pulumi-lang-hcl=\"`tcp_check`\"\u003e`tcpCheck`\u003c/span\u003e may be specified",
                         "willReplaceOnChanges": true
                     },
                     "triggerRate": {
                         "type": "integer",
-                        "description": "The number of minutes to wait before sending an alert\n"
+                        "description": "The number of minutes to wait before sending an alert"
                     }
                 },
                 "type": "object"
@@ -1484,6 +1380,35 @@
         }
     },
     "functions": {
+        "pulumi:providers:statuscake/terraformConfig": {
+            "description": "This function returns a Terraform config object with terraform-namecased keys,to be used with the Terraform Module Provider.",
+            "inputs": {
+                "properties": {
+                    "__self__": {
+                        "type": "ref",
+                        "$ref": "#/provider"
+                    }
+                },
+                "type": "pulumi:providers:statuscake/terraformConfig",
+                "required": [
+                    "__self__"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "result": {
+                        "additionalProperties": {
+                            "$ref": "pulumi.json#/Any"
+                        },
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "result"
+                ],
+                "type": "object"
+            }
+        },
         "statuscake:index/getContactGroup:getContactGroup": {
             "inputs": {
                 "description": "A collection of arguments for invoking getContactGroup.\n",
@@ -1501,25 +1426,25 @@
                 "description": "A collection of values returned by getContactGroup.\n",
                 "properties": {
                     "emailAddresses": {
-                        "type": "array",
                         "items": {
                             "type": "string"
-                        }
+                        },
+                        "type": "array"
                     },
                     "id": {
                         "type": "string"
                     },
                     "integrations": {
-                        "type": "array",
                         "items": {
                             "type": "string"
-                        }
+                        },
+                        "type": "array"
                     },
                     "mobileNumbers": {
-                        "type": "array",
                         "items": {
                             "type": "string"
-                        }
+                        },
+                        "type": "array"
                     },
                     "name": {
                         "type": "string"
@@ -1528,7 +1453,6 @@
                         "type": "string"
                     }
                 },
-                "type": "object",
                 "required": [
                     "emailAddresses",
                     "id",
@@ -1536,7 +1460,8 @@
                     "mobileNumbers",
                     "name",
                     "pingUrl"
-                ]
+                ],
+                "type": "object"
             }
         },
         "statuscake:index/getPagespeedMonitoringLocations:getPagespeedMonitoringLocations": {
@@ -1553,24 +1478,24 @@
                 "description": "A collection of values returned by getPagespeedMonitoringLocations.\n",
                 "properties": {
                     "id": {
-                        "type": "string",
-                        "description": "The provider-assigned unique ID for this managed resource.\n"
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
                     },
                     "locations": {
-                        "type": "array",
                         "items": {
                             "$ref": "#/types/statuscake:index/getPagespeedMonitoringLocationsLocation:getPagespeedMonitoringLocationsLocation"
-                        }
+                        },
+                        "type": "array"
                     },
                     "regionCode": {
                         "type": "string"
                     }
                 },
-                "type": "object",
                 "required": [
                     "locations",
                     "id"
-                ]
+                ],
+                "type": "object"
             }
         },
         "statuscake:index/getUptimeMonitoringLocations:getUptimeMonitoringLocations": {
@@ -1587,24 +1512,24 @@
                 "description": "A collection of values returned by getUptimeMonitoringLocations.\n",
                 "properties": {
                     "id": {
-                        "type": "string",
-                        "description": "The provider-assigned unique ID for this managed resource.\n"
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
                     },
                     "locations": {
-                        "type": "array",
                         "items": {
                             "$ref": "#/types/statuscake:index/getUptimeMonitoringLocationsLocation:getUptimeMonitoringLocationsLocation"
-                        }
+                        },
+                        "type": "array"
                     },
                     "regionCode": {
                         "type": "string"
                     }
                 },
-                "type": "object",
                 "required": [
                     "locations",
                     "id"
-                ]
+                ],
+                "type": "object"
             }
         }
     }
