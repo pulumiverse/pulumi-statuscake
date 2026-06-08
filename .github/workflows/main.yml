@@ -15,8 +15,13 @@ jobs:
     uses: pulumiverse/infra/.github/workflows/provider-prerequisites.yaml@main
     with:
       provider: statuscake
+      goversion: 1.25.x
   build:
     needs: prerequisites
     uses: pulumiverse/infra/.github/workflows/provider-build-sdk.yaml@main
     with:
       provider: statuscake
+      goversion: 1.25.x
+      dotnetversion: 8.0.x
+      nodeversion: 20.x
+      pythonversion: "3.11"
